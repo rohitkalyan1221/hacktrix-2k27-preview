@@ -1,0 +1,167 @@
+@import "tailwindcss";
+
+:root {
+  /* Core ground sampled for dark void */
+  --bg-void: #07070a;
+  --bg-elevated: rgba(14, 15, 22, 0.72);
+  --bg-glass: rgba(14, 15, 24, 0.56);
+
+  /* Brand accents sampled directly from Clustrix & SPEC logos */
+  --spec-orange: #fc7a04;
+  --spec-orange-soft: #ff9d42;
+  --spec-maroon: #770a13;
+  --spec-maroon-lifted: #b8212f;
+  --spec-navy: #0c0e31;
+  --clustrix-ink: #111111;
+  --clustrix-silver: #9aa0a6;
+
+  --border-glass: rgba(255, 255, 255, 0.11);
+  --border-glass-strong: rgba(255, 255, 255, 0.2);
+
+  --font-display: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    background-color: var(--bg-void);
+    color: #f5f5f7;
+    font-family: var(--font-sans);
+    color-scheme: dark;
+    overflow-x: hidden;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--bg-void);
+    overflow-x: hidden;
+    min-height: 100vh;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.025em;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-tech {
+  font-family: var(--font-mono);
+}
+
+/* Glass panels tuned for dark #07070a void with warm orange/maroon undertones */
+.glass-panel {
+  background: linear-gradient(
+    145deg,
+    rgba(22, 23, 34, 0.72) 0%,
+    rgba(10, 11, 16, 0.68) 100%
+  );
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid var(--border-glass);
+  box-shadow:
+    0 24px 64px -20px rgba(0, 0, 0, 0.75),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.glass-pill {
+  background: rgba(16, 17, 26, 0.68);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+/* Static fallback background when WebGL is unavailable */
+.static-void-bg {
+  background:
+    radial-gradient(65% 55% at 50% 42%, rgba(252, 122, 4, 0.13) 0%, rgba(119, 10, 19, 0.14) 38%, rgba(12, 14, 49, 0.25) 68%, transparent 100%),
+    radial-gradient(40% 40% at 15% 80%, rgba(119, 10, 19, 0.16) 0%, transparent 70%),
+    radial-gradient(45% 45% at 88% 18%, rgba(252, 122, 4, 0.09) 0%, transparent 70%),
+    #07070a;
+}
+
+/* Depth layer base: GPU composited 3D card transforms */
+.stage-perspective {
+  perspective: 1400px;
+  perspective-origin: 50% 48%;
+}
+
+.depth-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform-origin: 50% 50%;
+  transform-style: preserve-3d;
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.stage-card {
+  position: relative;
+  background: linear-gradient(
+    155deg,
+    rgba(24, 26, 40, 0.82) 0%,
+    rgba(10, 11, 18, 0.78) 58%,
+    rgba(16, 10, 18, 0.82) 100%
+  );
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow:
+    0 34px 90px -24px rgba(0, 0, 0, 0.88),
+    0 0 0 1px rgba(252, 122, 4, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    inset 0 -1px 0 rgba(252, 122, 4, 0.12);
+}
+
+.stage-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(
+    65% 42% at 50% 0%,
+    rgba(255, 255, 255, 0.07) 0%,
+    transparent 100%
+  );
+}
+
+/* Inner scrollable panels inside Tracks / Schedule / FAQ */
+.inner-scroll-region {
+  overflow-y: auto;
+  overscroll-behavior: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(252, 122, 4, 0.45) rgba(255, 255, 255, 0.04);
+}
+
+.inner-scroll-region::-webkit-scrollbar {
+  width: 6px;
+}
+
+.inner-scroll-region::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: 999px;
+}
+
+.inner-scroll-region::-webkit-scrollbar-thumb {
+  background: rgba(252, 122, 4, 0.45);
+  border-radius: 999px;
+}
+
+.logo-plate-light {
+  background: #ffffff;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .depth-layer {
+    will-change: opacity;
+  }
+}
